@@ -4,25 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Sai Vamsi Krishna Modukuri — Cloud / DevOps Engineer</title>
-<meta name="description" content="Cloud and DevOps engineer operating containerised production infrastructure on AWS ECS for 700+ retail stores. Hyderabad, India.">
-<link rel="canonical" href="https://KrIShnA-768.github.io/">
+<title>Sai Vamsi Krishna Modukuri | Cloud &amp; DevOps</title>
+<meta name="description" content="IT system administrator working with AWS ECS, IIS and DNS for a retail platform serving 700+ stores, and building skills in cloud and DevOps. Hyderabad, India.">
+<link rel="canonical" href="https://krishna-768.github.io/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Sai Vamsi Krishna Modukuri — Cloud / DevOps Engineer">
-<meta property="og:description" content="Operating containerised production infrastructure on AWS ECS for 700+ retail stores.">
-<meta property="og:url" content="https://KrIShnA-768.github.io/">
-<meta name="theme-color" content="#04070d">
+<meta property="og:title" content="Sai Vamsi Krishna Modukuri | Cloud &amp; DevOps">
+<meta property="og:description" content="AWS deployments and production support, plus learning projects in cloud and DevOps.">
+<meta property="og:url" content="https://krishna-768.github.io/">
+<meta name="theme-color" content="#0a1428">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌙</text></svg>">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
 <script>
   (function () {
     try {
       var t = localStorage.getItem('theme');
-      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      if (t !== 'light' && t !== 'dark') t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', t);
     } catch (e) {}
   })();
 </script>
@@ -39,10 +40,6 @@
    ============================================================ */
 
 :root {
-  /* Sans-serif throughout — Space Grotesk for headings, Inter for body,
-     JetBrains Mono for labels — with the script kept for the logo alone, where
-     it works as a wordmark rather than as text to be read. */
-  --script:  "Parisienne", "Segoe Script", "Brush Script MT", cursive;
   --display: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --body:    "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono:    "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -52,59 +49,55 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Set from JS each frame — the sky colour walks through the day/night. */
-  --sky-1: #0b1728;
-  --sky-2: #060d18;
-  --sky-3: #04070d;
+  --sky-1: #0a2a2c;
+  --sky-2: #05161a;
+  --sky-3: #0a1428;
 }
 
 :root[data-theme="dark"] {
-  --bg:          #04070d;
-  --bg-elev:     rgba(170,205,240,0.045);
-  --bg-glass:    rgba(7,12,22,0.58);
-  --bg-solid:    #080e1a;
-  --border:      rgba(175,205,240,0.11);
-  --border-lift: rgba(175,205,240,0.28);
-  --text:        #e9f0f8;
-  --text-dim:    #93a4ba;
-  --text-faint:  #5f7189;
-  --accent:      #6fb3e8;
-  --accent-2:    #cfe6fb;
-  --accent-soft: rgba(111,179,232,0.13);
-  --accent-glow: rgba(111,179,232,0.32);
+  --bg:          #0a1428;
+  --bg-elev:     rgba(24,48,94,0.55);
+  --bg-glass:    rgba(12,25,52,0.74);
+  --bg-solid:    #0f1f40;
+  --border:      rgba(176,204,232,0.16);
+  --border-lift: rgba(242,160,140,0.60);
+  --text:        #f8f2e7;
+  --text-dim:    #bccbdd;
+  --text-faint:  #9aadc4;
+  --accent:      #9cc6ee;
+  --accent-2:    #f2a08c;
+  --accent-soft: rgba(242,160,140,0.15);
+  --accent-glow: rgba(47,107,208,0.42);
   --live:        #4ade80;
-  --on-accent:   #04070d;
+  --on-accent:   #ffffff;
+  --btn:         #2f6bd0;
+  --warm:        #f2a08c;
   --shadow:      0 20px 56px -16px rgba(0,0,0,0.85);
   --haze:        .55;
 
-  /* Four-point sparkle cursor — the same shape as the diffraction spikes on the
-     brightest stars, so the pointer belongs to the sky. Inline SVG: no extra
-     request, nothing to fail. The pale stroke keeps it visible over cards. */
-  --cur:   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.4C12.7 7.6 16.4 11.3 22.6 12 16.4 12.7 12.7 16.4 12 22.6 11.3 16.4 7.6 12.7 1.4 12 7.6 11.3 11.3 7.6 12 1.4Z' fill='%236fb3e8' stroke='%23e9f0f8' stroke-width='0.7' stroke-linejoin='round'/%3E%3C/svg%3E") 12 12, auto;
-  --cur-i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M14 1.6C14.8 8.8 19.2 13.2 26.4 14 19.2 14.8 14.8 19.2 14 26.4 13.2 19.2 8.8 14.8 1.6 14 8.8 13.2 13.2 8.8 14 1.6Z' fill='%23cfe6fb' stroke='%236fb3e8' stroke-width='1' stroke-linejoin='round'/%3E%3C/svg%3E") 14 14, pointer;
 }
 
 :root[data-theme="light"] {
-  --bg:          #f7f9fc;
-  --bg-elev:     rgba(255,255,255,0.46);
-  --bg-glass:    rgba(255,255,255,0.70);
-  --bg-solid:    #ffffff;
-  --border:      rgba(16,28,46,0.12);
-  --border-lift: rgba(16,28,46,0.26);
-  --text:        #0b1220;
-  --text-dim:    #46566c;
-  --text-faint:  #76859a;
-  --accent:      #1c5f9e;
-  --accent-2:    #0d3f6d;
-  --accent-soft: rgba(28,95,158,0.09);
-  --accent-glow: rgba(28,95,158,0.22);
+  --bg:          #faf5ec;
+  --bg-elev:     rgba(255,253,248,0.80);
+  --bg-glass:    rgba(255,252,245,0.82);
+  --bg-solid:    #fffdf8;
+  --border:      rgba(140,108,66,0.24);
+  --border-lift: rgba(200,92,68,0.55);
+  --text:        #14233f;
+  --text-dim:    #43536b;
+  --text-faint:  #504e4a;
+  --accent:      #1d4fa8;
+  --accent-2:    #1d4fa8;
+  --accent-soft: rgba(214,110,86,0.14);
+  --accent-glow: rgba(29,79,168,0.26);
   --live:        #15803d;
   --on-accent:   #ffffff;
+  --btn:         #1d4fa8;
+  --warm:        #8c3420;
   --shadow:      0 20px 44px -18px rgba(16,28,46,0.20);
   --haze:        0;
 
-  /* Sky blue by day, with a white stroke so it stays visible over dark cards. */
-  --cur:   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.4C12.7 7.6 16.4 11.3 22.6 12 16.4 12.7 12.7 16.4 12 22.6 11.3 16.4 7.6 12.7 1.4 12 7.6 11.3 11.3 7.6 12 1.4Z' fill='%230ea5e9' stroke='%23ffffff' stroke-width='0.9' stroke-linejoin='round'/%3E%3C/svg%3E") 12 12, auto;
-  --cur-i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M14 1.6C14.8 8.8 19.2 13.2 26.4 14 19.2 14.8 14.8 19.2 14 26.4 13.2 19.2 8.8 14.8 1.6 14 8.8 13.2 13.2 8.8 14 1.6Z' fill='%2338bdf8' stroke='%230284c7' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E") 14 14, pointer;
 }
 
 * { box-sizing: border-box; }
@@ -129,9 +122,9 @@ body {
 #haze  {
   position: fixed; inset: -20%; z-index: 0; pointer-events: none; opacity: var(--haze);
   background:
-    radial-gradient(42% 15% at 30% 28%, rgba(125,170,220,0.14), transparent 70%),
-    radial-gradient(52% 10% at 66% 46%, rgba(150,185,230,0.10), transparent 72%),
-    radial-gradient(30% 22% at 83% 15%, rgba(96,140,195,0.11), transparent 70%);
+    radial-gradient(42% 15% at 30% 28%, rgba(120,170,225,0.24), transparent 70%),
+    radial-gradient(52% 10% at 66% 46%, rgba(70,120,220,0.22), transparent 72%),
+    radial-gradient(30% 22% at 83% 15%, rgba(242,160,140,0.12), transparent 70%);
   transform: rotate(-17deg); filter: blur(14px);
   transition: opacity .6s var(--ease);
 }
@@ -144,35 +137,14 @@ body {
 /* Scroll progress — also the clock for the sky overhead. */
 #progress {
   position: fixed; top: 0; left: 0; height: 2px; width: 0%;
-  background: linear-gradient(90deg, transparent, var(--accent));
+  background: linear-gradient(90deg, var(--accent), var(--warm));
   z-index: 50; pointer-events: none;
   box-shadow: 0 0 12px var(--accent-glow);
 }
 
-/* Phase / time-of-day caption that tracks the sun or moon. */
-#phase {
-  position: fixed; z-index: 2; pointer-events: none;
-  font-family: var(--mono); font-size: 0.66rem; font-weight: 500;
-  letter-spacing: 0.17em; text-transform: uppercase;
-  color: var(--text-faint); opacity: 0; transition: opacity .6s var(--ease);
-  white-space: nowrap; transform: translate(-50%, 0);
-}
-#phase.show { opacity: .62; }
-/* Below this width the content column fills the viewport, so the caption would
-   land on top of a paragraph. Wide screens have margin for it; narrow ones don't. */
-@media (max-width: 1100px) { #phase { display: none; } }
-
 .page { position: relative; z-index: 3; }
 .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 28px; }
 @media (max-width: 560px) { .wrap { padding: 0 18px; } }
-
-body { cursor: var(--cur); }
-a, button, .btn, .nav-cta, .socials a, [role="button"], label, summary { cursor: var(--cur-i); }
-/* A custom cursor is meaningless on a touchscreen, and a stale one can linger
-   on hybrid devices — hand it back wherever there is no real pointer. */
-@media (hover: none), (pointer: coarse) {
-  body, a, button, .btn, .nav-cta, .socials a { cursor: auto; }
-}
 
 a { color: var(--accent); text-decoration: none; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
@@ -193,9 +165,8 @@ header { position: fixed; top: 14px; left: 0; right: 0; z-index: 40; display: fl
   box-shadow: var(--shadow);
   transition: background-color .5s var(--ease), border-color .5s var(--ease);
 }
-/* The one script element: a wordmark, not body text. */
-.logo { font-family: var(--script); font-weight: 400; letter-spacing: 0; color: var(--text); font-size: 1.42rem; line-height: 1.1; white-space: nowrap; flex-shrink: 0; }
-.logo span { color: var(--accent); }
+.logo { font-family: var(--display); font-weight: 700; letter-spacing: -0.02em; color: var(--text); font-size: 1.12rem; line-height: 1.1; white-space: nowrap; flex-shrink: 0; }
+.logo span { color: var(--warm); }
 .nav-links { display: flex; gap: 2px; margin-left: auto; align-items: center; }
 .nav-links a { color: var(--text-dim); font-size: 0.87rem; font-weight: 500; padding: 7px 13px; border-radius: 999px; transition: color .25s, background-color .25s; }
 .nav-links a:hover { color: var(--text); background: var(--bg-elev); }
@@ -206,7 +177,7 @@ header { position: fixed; top: 14px; left: 0; right: 0; z-index: 40; display: fl
   background: transparent; color: var(--text-dim); cursor: pointer;
   transition: color .25s, border-color .25s, background-color .25s, transform .4s var(--ease);
 }
-.icon-btn:hover { color: var(--text); border-color: var(--border-lift); background: var(--bg-elev); transform: rotate(18deg); }
+.icon-btn:hover { color: var(--text); border-color: var(--border-lift); background: var(--bg-elev); }
 .icon-btn svg { width: 16px; height: 16px; }
 :root[data-theme="dark"] .i-moon { display: none; }
 :root[data-theme="light"] .i-sun { display: none; }
@@ -214,7 +185,7 @@ header { position: fixed; top: 14px; left: 0; right: 0; z-index: 40; display: fl
 .nav-cta {
   display: inline-flex; align-items: center; gap: 6px;
   padding: 8px 17px; border-radius: 999px; flex-shrink: 0;
-  background: var(--accent); color: var(--on-accent);
+  background: var(--btn); color: var(--on-accent);
   font-size: 0.85rem; font-weight: 600;
   transition: transform .25s var(--ease), box-shadow .25s;
 }
@@ -251,8 +222,8 @@ header { position: fixed; top: 14px; left: 0; right: 0; z-index: 40; display: fl
 
 /* ---------- hero ---------- */
 
-.hero { padding: 190px 0 96px; position: relative; }
-@media (max-width: 560px) { .hero { padding: 148px 0 72px; } }
+.hero { padding: 172px 0 72px; position: relative; }
+@media (max-width: 560px) { .hero { padding: 132px 0 48px; } }
 
 .status {
   display: inline-flex; align-items: center; gap: 9px;
@@ -273,13 +244,13 @@ h1 {
   line-height: 1.04; letter-spacing: -0.042em; font-weight: 700;
 }
 .grad {
-  background: linear-gradient(118deg, var(--text) 14%, var(--accent-2) 52%, var(--accent) 100%);
+  background: linear-gradient(100deg, var(--accent) 10%, var(--warm) 100%);
   -webkit-background-clip: text; background-clip: text;
   -webkit-text-fill-color: transparent; color: transparent;
 }
 .role-line {
   font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.22em;
-  text-transform: uppercase; color: var(--accent); margin: 0 0 26px;
+  text-transform: uppercase; color: var(--warm); margin: 0 0 26px;
 }
 .bio { margin: 0 0 38px; max-width: 42rem; font-size: clamp(1.02rem, 2.1vw, 1.16rem); color: var(--text-dim); }
 .bio strong { color: var(--text); font-weight: 600; }
@@ -295,31 +266,40 @@ h1 {
 .btn:hover { transform: translateY(-2px); border-color: var(--border-lift); }
 .btn svg { width: 15px; height: 15px; transition: transform .3s var(--ease); }
 .btn:hover svg { transform: translateX(3px); }
-.btn.solid { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+.btn.solid { background: var(--btn); border-color: var(--btn); color: var(--on-accent); font-weight: 600; }
 .btn.solid:hover { box-shadow: 0 16px 34px -8px var(--accent-glow); }
 
 .facts { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 8px 26px; color: var(--text-faint); font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.04em; }
 .facts span { display: inline-flex; align-items: center; gap: 7px; }
 
-/* scroll hint */
-.scroll-hint {
-  margin-top: 56px; display: inline-flex; align-items: center; gap: 10px;
-  font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.18em;
-  text-transform: uppercase; color: var(--text-faint);
-  transition: opacity .5s var(--ease);
-}
-.scroll-hint svg { width: 14px; height: 14px; animation: bob 2s ease-in-out infinite; }
-@keyframes bob { 0%,100% { transform: translateY(0); opacity: .55 } 50% { transform: translateY(5px); opacity: 1 } }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; max-width: 42rem; margin: 34px 0 0; border: 1px solid var(--border); border-radius: var(--r); background: var(--bg-elev); }
+.stats div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: 16px 20px; border-left: 1px solid var(--border); }
+.stats div:first-child { border-left: 0; }
+.stats dt { color: var(--text-dim); font-size: 0.84rem; line-height: 1.4; }
+.stats dd { margin: 0 0 2px; font-family: var(--display); font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; }
+@media (max-width: 560px) { .stats div { padding: 13px 12px; } .stats dd { font-size: 1.05rem; } .stats dt { font-size: 0.76rem; } }
+
+.scroll-hint { display: inline-flex; align-items: center; gap: 9px; margin-top: 34px; padding: 6px 0; font-size: 0.88rem; color: var(--text-dim); transition: opacity .4s; }
+.scroll-hint svg { width: 15px; height: 15px; animation: bob 2s ease-in-out infinite; }
+@keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+
+/* The name of the moon phase or the time of day, under the moon or the sun. */
+#phase { position: fixed; z-index: 2; pointer-events: none; width: 120px; transform: translateX(-50%); text-align: center; font-size: 0.8rem; line-height: 1.35; color: var(--text-dim); opacity: 0; transition: opacity .5s; }
+#phase.show { opacity: 1; }
+
+.to-top { position: fixed; right: 18px; bottom: 18px; z-index: 30; width: 44px; height: 44px; background: var(--bg-solid); color: var(--text); box-shadow: var(--shadow); opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .25s, transform .25s, visibility .25s; }
+.to-top.show { opacity: 1; visibility: visible; transform: none; }
+.nav-links a[aria-current] { color: var(--text); background: var(--accent-soft); }
 
 /* ---------- sections ---------- */
 
-section { padding: 84px 0; scroll-margin-top: 90px; }
+section { padding: 60px 0; scroll-margin-top: 50px; }
 .eyebrow {
   display: flex; align-items: center; gap: 14px; margin: 0 0 30px;
   font-family: var(--mono); font-size: 0.7rem; font-weight: 500;
-  letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent);
+  letter-spacing: 0.22em; text-transform: uppercase; color: var(--warm);
 }
-.eyebrow::before { content: ""; width: 22px; height: 1px; background: var(--accent); flex-shrink: 0; }
+.eyebrow::before { content: ""; width: 22px; height: 2px; background: var(--warm); flex-shrink: 0; }
 .eyebrow::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--border), transparent); }
 
 h2.big {
@@ -335,33 +315,45 @@ h2.big {
   -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
   transition: transform .45s var(--ease), border-color .45s, box-shadow .45s;
 }
-.card.lift:hover { transform: translateY(-6px); border-color: var(--border-lift); box-shadow: 0 26px 54px -20px var(--accent-glow); }
+.card.lift:hover { transform: translateY(-2px); border-color: var(--border-lift); }
 
 .grid2 { display: grid; gap: 18px; }
 @media (min-width: 820px) { .grid2 { grid-template-columns: 1fr 1fr; } }
 
 .card-top { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 4px; }
-.card h3 { font-family: var(--display); margin: 0; font-size: 1.1rem; font-weight: 600; letter-spacing: -0.022em; flex: 1; }
-.card .sub { margin: 0 0 15px; font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.05em; color: var(--text-faint); }
-.card p.body { margin: 0; color: var(--text-dim); font-size: 0.94rem; }
+.card h3, .card h4 { font-family: var(--display); margin: 0; font-size: 1.1rem; font-weight: 600; letter-spacing: -0.022em; flex: 1; }
+.card .sub { margin: 0 0 12px; font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.05em; color: var(--text-faint); }
+.card p.body { margin: 8px 0 0; color: var(--text-dim); font-size: 0.94rem; }
 
 .idx { font-family: var(--mono); font-size: 0.7rem; color: var(--text-faint); letter-spacing: .1em; }
 
-.chip { flex-shrink: 0; font-family: var(--mono); font-size: 0.62rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.chip { flex-shrink: 0; font-family: var(--mono); font-size: 0.62rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--warm); }
 .chip.muted { background: var(--bg-elev); color: var(--text-faint); border: 1px solid var(--border); }
 
+.links { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 16px; }
+.links a { padding: 5px 0; font-size: 0.92rem; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+@media (min-width: 820px) { .wide { grid-column: 1 / -1; } }
+.skills .tags { margin-top: 0; }
+.certs { margin-top: 40px; }
+.cta-box .btns { justify-content: center; margin-bottom: 24px; }
+.socials { display: flex; justify-content: center; gap: 10px; }
+.socials a { width: 46px; height: 46px; display: grid; place-items: center; border: 1px solid var(--border); border-radius: 50%; color: var(--text-dim); background: var(--bg-elev); transition: color .25s, border-color .25s; }
+.socials a:hover { color: var(--warm); border-color: var(--warm); }
+.socials svg { width: 19px; height: 19px; }
+@media (max-width: 1212px) { .card { background: color-mix(in srgb, var(--bg-solid) 88%, transparent); } }
+
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
-.tag { font-family: var(--mono); font-size: 0.7rem; padding: 5px 10px; border-radius: 7px; border: 1px solid var(--border); color: var(--text-dim); transition: border-color .25s, color .25s; }
-.card.lift:hover .tag { border-color: var(--border-lift); color: var(--text); }
+.tag { font-family: var(--mono); font-size: 0.7rem; padding: 5px 10px; border-radius: 7px; border: 1px solid var(--border); color: var(--text-dim); background: var(--bg-elev); }
 
 .tl { position: relative; padding-left: 28px; }
 .tl::before { content: ""; position: absolute; left: 5px; top: 8px; bottom: 8px; width: 1px; background: linear-gradient(var(--accent), transparent); }
 .tl-item { position: relative; padding-bottom: 36px; }
 .tl-item:last-child { padding-bottom: 0; }
-.tl-item::before { content: ""; position: absolute; left: -28px; top: 8px; width: 11px; height: 11px; border-radius: 50%; background: var(--sky-3); border: 2px solid var(--accent); box-shadow: 0 0 14px var(--accent-glow); }
+.tl-item::before { content: ""; position: absolute; left: -28px; top: 8px; width: 11px; height: 11px; border-radius: 50%; background: var(--sky-3); border: 2px solid var(--warm); }
 .tl-head { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; }
 .tl-head h3 { font-family: var(--display); margin: 0; font-size: 1.08rem; font-weight: 600; letter-spacing: -0.02em; }
 .tl-when { margin-left: auto; font-family: var(--mono); font-size: 0.72rem; letter-spacing: .04em; color: var(--text-faint); white-space: nowrap; }
+@media (max-width: 560px) { .tl-head .tl-when { margin-left: 0; } }
 .tl-org { margin: 0 0 14px; font-size: 0.9rem; color: var(--accent); }
 .tl ul { margin: 0; padding-left: 1.05rem; }
 .tl li { margin-bottom: 9px; color: var(--text-dim); font-size: 0.94rem; }
@@ -369,15 +361,11 @@ h2.big {
 
 .skills { display: grid; gap: 24px; }
 @media (min-width: 700px) { .skills { grid-template-columns: repeat(2, 1fr); } }
-.skills h4, .sect-label { margin: 0 0 11px; font-family: var(--mono); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-faint); }
+.skills h3, .sect-label { margin: 0 0 11px; font-family: var(--mono); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-faint); }
 
 .cta-box { text-align: center; padding: 64px 26px; }
 .cta-box h2 { font-family: var(--display); margin: 0 0 14px; font-size: clamp(2rem, 6vw, 3.2rem); letter-spacing: -0.04em; font-weight: 700; line-height: 1.06; }
 .cta-box p { margin: 0 auto 32px; max-width: 32rem; color: var(--text-dim); }
-.socials { display: flex; justify-content: center; gap: 10px; }
-.socials a { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--border); border-radius: 50%; color: var(--text-dim); background: var(--bg-elev); transition: transform .3s var(--ease), color .3s, border-color .3s, box-shadow .3s; }
-.socials a:hover { transform: translateY(-4px); color: var(--accent); border-color: var(--accent); box-shadow: 0 12px 28px -8px var(--accent-glow); }
-.socials svg { width: 18px; height: 18px; }
 
 footer { border-top: 1px solid var(--border); padding: 28px 0 44px; margin-top: 44px; display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--text-faint); font-family: var(--mono); font-size: 0.72rem; letter-spacing: .03em; }
 footer .right { margin-left: auto; }
@@ -392,9 +380,10 @@ footer .right { margin-left: auto; }
 }
 
 @media print {
-  header, #sky, #veil, #haze, #progress, #phase, .btns, .socials, .scroll-hint { display: none; }
+  header, #sky, #veil, #haze, #progress, #phase, .btns, .socials, .scroll-hint, .to-top { display: none; }
   body { background: #fff; color: #000; }
   .card { border: 1px solid #ccc; background: none; }
+  [data-reveal] { opacity: 1; transform: none; }
 }
 </style>
 </head>
@@ -407,7 +396,7 @@ footer .right { margin-left: auto; }
 <div id="haze" aria-hidden="true"></div>
 <canvas id="sky" aria-hidden="true"></canvas>
 <div id="veil" aria-hidden="true"></div>
-<div id="phase" aria-hidden="true"></div>
+<div id="phase" class="sky-name" aria-hidden="true"></div>
 
 <div class="page">
 
@@ -418,6 +407,7 @@ footer .right { margin-left: auto; }
       <a href="#about">About</a>
       <a href="#projects">Projects</a>
       <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
     </div>
     <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open section menu" aria-expanded="false" aria-controls="menu">
@@ -438,59 +428,62 @@ footer .right { margin-left: auto; }
     <div class="hero">
       <div class="status" data-reveal><span class="dot"></span> Available for new opportunities</div>
       <h1 data-reveal>Sai Vamsi Krishna<br><span class="grad">Modukuri</span></h1>
-      <p class="role-line" data-reveal>Cloud &amp; DevOps Engineer</p>
+      <p class="role-line" data-reveal>IT System Administrator · AWS Cloud &amp; DevOps</p>
 
       <p class="bio" data-reveal>
-        I keep containerised production infrastructure running on AWS for a retail platform
-        serving <strong>700+ stores</strong> — ECS deployments, load balancers, DNS, SSL, and
-        the 2am call when something breaks. Now automating the parts that shouldn't be manual.
+        I deploy and support containerised production applications on AWS for a retail platform
+        serving <strong>700+ stores</strong>, from ECS releases and load balancers to DNS and
+        SSL. I am now building my skills in infrastructure as code and delivery automation.
       </p>
 
       <div class="btns" data-reveal>
         <a class="btn solid" href="#projects">
-          View my work
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          View projects
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
-        <!-- Drop resume.pdf into this folder and this button serves it. Until then the
-             script below quietly repoints it at LinkedIn, so it is never a dead link. -->
+        <!-- Serves resume.pdf when the file exists, and links to LinkedIn when it does not. -->
         <a class="btn" id="resumeBtn" href="resume.pdf" download>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
           <span id="resumeLabel">Résumé</span>
         </a>
       </div>
 
       <div class="facts" data-reveal>
-        <span>Hyderabad, India</span><span>Remote &amp; hybrid</span><span>B.Tech ECE, 2025</span>
+        <span>Hyderabad, India</span><span>Remote or hybrid</span><span>B.Tech ECE, 2025</span>
       </div>
 
-      <div class="scroll-hint" id="hint" data-reveal>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
-        Scroll — the sky moves with you
-      </div>
+      <dl class="stats" data-reveal>
+        <div><dt>Retail stores on the platform</dt><dd>700+</dd></div>
+        <div><dt>Users supported</dt><dd>50+</dd></div>
+        <div><dt>Salesforce Administrator</dt><dd>Certified</dd></div>
+      </dl>
+
+      <a class="scroll-hint" id="hint" href="#about">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+        Scroll and watch the sky change
+      </a>
     </div>
 
     <section id="about">
       <p class="eyebrow" data-reveal>About</p>
-      <h2 class="big" data-reveal>Operating production, learning to automate it.</h2>
+      <h2 class="big" data-reveal>Reliable operations, moving towards automation.</h2>
       <div class="grid2">
         <div class="card" data-reveal>
-          <div class="card-top"><h3>What I do now</h3><span class="idx">01</span></div>
-          <p class="sub">the day job</p>
+          <div class="card-top"><h3>What I do</h3></div>
           <p class="body">
-            I run the deployment path for a containerised retail platform on AWS ECS — building
-            images, revising task definitions, rolling services, and fixing it when a store
-            can't load. I own the IIS estate, DNS, certificates and the AWS surface around it.
+            I handle production deployments for a containerised retail platform on AWS ECS:
+            building images, updating task definitions, rolling out services and resolving
+            issues that affect stores. I also manage IIS, DNS, certificates and the AWS
+            resources that host the applications.
           </p>
         </div>
         <div class="card" data-reveal>
-          <div class="card-top"><h3>Where I'm going</h3><span class="idx">02</span></div>
-          <p class="sub">what's next</p>
+          <div class="card-top"><h3>What I am working towards</h3></div>
           <p class="body">
-            That deployment process is manual and ticket-driven, and I can't change it from
-            where I sit. So I'm rebuilding it properly on my own infrastructure: Terraform for
-            everything, pipelines with real gates, alarms that fire before users notice.
-            I pair with Claude to scaffold modules, triage logs and draft runbooks — it takes
-            the drag out of the boring parts, and I still own and review everything that ships.
+            I am building an automated version of this kind of deployment on my own
+            infrastructure, using Terraform, tested pipelines and early alerting. I use Claude
+            to draft modules, read logs and prepare runbooks, and I review everything
+            before it is used.
           </p>
         </div>
       </div>
@@ -498,35 +491,50 @@ footer .right { margin-left: auto; }
 
     <section id="projects">
       <p class="eyebrow" data-reveal>Projects</p>
-      <h2 class="big" data-reveal>Things I'm building.</h2>
+      <h2 class="big" data-reveal>Selected projects.</h2>
       <div class="grid2">
+        <article class="card lift wide" data-reveal>
+          <div class="card-top"><h3>ChaiOps</h3><span class="chip">Live</span></div>
+          <p class="sub">Learning project · Free DevOps course for beginners</p>
+          <p class="body">
+            A free website that teaches DevOps step by step, from Linux to Kubernetes, through
+            the story of a small tea shop. It has 122 lessons and a simulated terminal, and needs
+            no login or installation. I chose the topics, features and design direction, and
+            built it with Claude Code.
+          </p>
+          <div class="tags">
+            <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+            <span class="tag">GitHub Pages</span><span class="tag">Claude Code</span>
+          </div>
+          <div class="links">
+            <a href="https://krishna-768.github.io/thechaiops/" aria-label="Open the ChaiOps website">Open website</a>
+            <a href="https://github.com/KrIShnA-768/thechaiops" rel="noopener" aria-label="ChaiOps source code on GitHub">Source code</a>
+          </div>
+        </article>
+
         <article class="card lift" data-reveal>
           <div class="card-top"><h3>Automated Delivery Pipeline</h3><span class="chip">In progress</span></div>
           <p class="sub">AWS ECS Fargate · Terraform · GitHub Actions</p>
           <p class="body">
-            Production-shaped deployment of a containerised .NET 8 / PostgreSQL app — the
-            workflow I run by hand at work, automated end to end. Infrastructure entirely in
-            Terraform across two environments, a pipeline that builds, scans and deploys using
-            OIDC instead of stored AWS keys, CloudWatch alarms as code, and a runbook with a
-            measured database restore drill.
+            An end-to-end deployment of a containerised .NET 8 and PostgreSQL application.
+            The plan covers two environments in Terraform, a pipeline that builds, scans and
+            deploys with OIDC instead of stored AWS keys, CloudWatch alarms as code, and a
+            runbook with a tested database restore.
           </p>
           <div class="tags">
             <span class="tag">Terraform</span><span class="tag">ECS Fargate</span>
             <span class="tag">GitHub Actions</span><span class="tag">RDS</span>
-            <span class="tag">OIDC</span><span class="tag">CloudWatch</span><span class="tag">Claude Code</span>
+            <span class="tag">OIDC</span><span class="tag">CloudWatch</span>
           </div>
-          <!-- Once the repo is public, uncomment and set the URL:
-          <div class="links"><a href="https://github.com/KrIShnA-768/aws-ecs-platform">Source</a></div> -->
         </article>
 
         <article class="card lift" data-reveal>
           <div class="card-top"><h3>Linux Monitoring Stack</h3><span class="chip muted">Planned</span></div>
           <p class="sub">Ansible · Prometheus · Grafana</p>
           <p class="body">
-            Terraform-provisioned Ubuntu hosts configured entirely through idempotent Ansible
-            playbooks — Prometheus, Grafana, Node Exporter and an Nginx reverse proxy with TLS.
-            Hardened with key-only SSH, UFW and fail2ban, with dashboards and alert routing kept
-            as version-controlled code.
+            Ubuntu servers created with Terraform and configured with Ansible, running
+            Prometheus, Grafana, Node Exporter and an Nginx reverse proxy with TLS. The plan
+            includes key-only SSH, a firewall, fail2ban, and dashboards and alerts kept as code.
           </p>
           <div class="tags">
             <span class="tag">Ansible</span><span class="tag">Prometheus</span>
@@ -538,31 +546,31 @@ footer .right { margin-left: auto; }
 
     <section id="experience">
       <p class="eyebrow" data-reveal>Experience</p>
-      <h2 class="big" data-reveal>Where I've worked.</h2>
+      <h2 class="big" data-reveal>Experience and education.</h2>
       <div class="tl">
         <div class="tl-item" data-reveal>
-          <div class="tl-head"><h3>IT System Administrator</h3><span class="tl-when">Jan 2026 — Present</span></div>
+          <div class="tl-head"><h3>IT System Administrator</h3><span class="tl-when">Jan 2026 – Present</span></div>
           <p class="tl-org">Techmatic Systems India Pvt. Ltd.</p>
           <ul>
-            <li>Run production container deployments to <strong>AWS ECS</strong> for a platform serving <strong>700+ retail stores</strong> — publishing images to ECR, revising task definitions, rolling service updates with validation and rollback.</li>
-            <li>Own the AWS surface for application hosting: <strong>EC2, ECS clusters, Route 53, Application Load Balancers, security groups and ECR</strong>.</li>
-            <li>Administer <strong>IIS</strong> across production and staging — site configuration, application pools, SSL/TLS certificate lifecycle, reverse-proxy troubleshooting.</li>
-            <li>Escalation point for production issues, plus infrastructure and endpoint support for <strong>50+ users</strong> across Windows, Microsoft 365 and Active Directory.</li>
+            <li>Run production container deployments to <strong>AWS ECS</strong> for a platform serving <strong>700+ retail stores</strong>: publish images to ECR, update task definitions, and roll out services with validation and rollback.</li>
+            <li>Manage the AWS resources for application hosting: <strong>EC2, ECS clusters, Route 53, Application Load Balancers, security groups and ECR</strong>.</li>
+            <li>Administer <strong>IIS</strong> in production and staging: site configuration, application pools, SSL/TLS certificates and reverse-proxy troubleshooting.</li>
+            <li>Act as an escalation point for production issues, and support <strong>50+ users</strong> across Windows, Microsoft 365 and Active Directory.</li>
           </ul>
         </div>
         <div class="tl-item" data-reveal>
-          <div class="tl-head"><h3>B.Tech, Electronics &amp; Communication Engineering</h3><span class="tl-when">2021 — 2025</span></div>
+          <div class="tl-head"><h3>B.Tech, Electronics &amp; Communication Engineering</h3><span class="tl-when">2021 – 2025</span></div>
           <p class="tl-org">Lendi Institute of Engineering and Technology</p>
         </div>
       </div>
     </section>
 
     <section id="skills">
-      <p class="eyebrow" data-reveal>Toolkit</p>
-      <h2 class="big" data-reveal>What I work with.</h2>
+      <p class="eyebrow" data-reveal>Skills</p>
+      <h2 class="big" data-reveal>Technical skills.</h2>
       <div class="skills">
         <div data-reveal>
-          <h4>Cloud — AWS</h4>
+          <h3>AWS</h3>
           <div class="tags">
             <span class="tag">ECS Fargate</span><span class="tag">ECR</span><span class="tag">EC2</span>
             <span class="tag">Route 53</span><span class="tag">ALB</span><span class="tag">VPC</span>
@@ -570,57 +578,53 @@ footer .right { margin-left: auto; }
           </div>
         </div>
         <div data-reveal>
-          <h4>Automation</h4>
+          <h3>Automation</h3>
           <div class="tags">
             <span class="tag">Docker</span><span class="tag">Terraform</span><span class="tag">GitHub Actions</span>
-            <span class="tag">Ansible</span><span class="tag">Bash</span><span class="tag">PowerShell</span>
+            <span class="tag">Ansible</span><span class="tag">Bash</span><span class="tag">PowerShell</span><span class="tag">Git</span>
           </div>
         </div>
         <div data-reveal>
-          <h4>Platforms</h4>
+          <h3>Platforms</h3>
           <div class="tags">
             <span class="tag">Windows Server</span><span class="tag">IIS</span><span class="tag">Ubuntu</span>
             <span class="tag">Nginx</span><span class="tag">Active Directory</span><span class="tag">Microsoft 365</span>
           </div>
         </div>
         <div data-reveal>
-          <h4>Networking &amp; Data</h4>
+          <h3>Networking &amp; data</h3>
           <div class="tags">
             <span class="tag">DNS</span><span class="tag">SSL/TLS</span><span class="tag">TCP/IP</span>
-            <span class="tag">SQL Server</span><span class="tag">PostgreSQL</span><span class="tag">Git</span>
+            <span class="tag">SQL Server</span><span class="tag">PostgreSQL</span>
           </div>
         </div>
         <div data-reveal>
-          <h4>AI-assisted workflow</h4>
+          <h3>AI tools</h3>
           <div class="tags">
             <span class="tag">Claude</span><span class="tag">Claude Code</span>
-            <span class="tag">IaC scaffolding</span><span class="tag">Log triage</span>
-            <span class="tag">Runbook drafting</span>
           </div>
         </div>
       </div>
 
-      <div style="margin-top:36px" data-reveal>
-        <p class="sect-label">Certifications</p>
+      <div class="certs" data-reveal>
+        <h3 class="sect-label">Certifications</h3>
         <div class="grid2">
-          <div class="card"><div class="card-top"><h3>Salesforce Certified Administrator</h3><span class="chip">Certified</span></div></div>
-          <div class="card"><div class="card-top"><h3>AWS CloudOps Engineer — Associate</h3><span class="chip muted">In progress</span></div><p class="sub" style="margin:8px 0 0">SOA-C03</p></div>
+          <div class="card"><div class="card-top"><h4>Salesforce Certified Administrator</h4><span class="chip">Certified</span></div></div>
+          <div class="card"><div class="card-top"><h4>AWS CloudOps Engineer – Associate (SOA-C03)</h4><span class="chip muted">In progress</span></div></div>
         </div>
       </div>
     </section>
 
     <section id="contact">
       <div class="card cta-box" data-reveal>
-        <h2>Let's work together.</h2>
-        <p>Open to Cloud Operations, Cloud Support, Platform and DevOps roles — Hyderabad, elsewhere in India, remote or hybrid.</p>
-        <div class="btns" style="justify-content:center;margin-bottom:30px">
+        <h2>Get in touch.</h2>
+        <p>I am open to Cloud Operations, Cloud Support, Platform and DevOps roles: in Hyderabad, elsewhere in India, remote or hybrid.</p>
+        <div class="btns">
           <a class="btn solid" href="https://www.linkedin.com/in/msvkrishna/" rel="noopener">
             Message me on LinkedIn
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
           </a>
         </div>
-        <!-- No raw email on the page: a plain mailto gets scraped within days. To add one,
-             use your GitHub private address (Settings > Emails) in a link below. -->
         <div class="socials">
           <a href="https://github.com/KrIShnA-768" rel="noopener" aria-label="GitHub">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.9 10.9c.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.7 1.2 3.4.9.1-.7.4-1.2.7-1.5-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
@@ -632,14 +636,18 @@ footer .right { margin-left: auto; }
       </div>
 
       <footer>
-        <span>© <span id="yr">2026</span> Sai Vamsi Krishna Modukuri. All rights reserved.</span>
-        <span class="right">Hyderabad, India</span>
+        <span>© <span id="yr">2026</span> Sai Vamsi Krishna Modukuri</span>
+        <span class="right">Hyderabad, India<span aria-hidden="true"> &middot; <span class="sky-name"></span></span></span>
       </footer>
     </section>
 
   </div>
 </main>
 </div>
+
+<a class="icon-btn to-top" id="toTop" href="#main" aria-label="Back to top">
+  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</a>
 
 <script>
 /* ===== THEME ===== */
@@ -649,7 +657,7 @@ footer .right { margin-left: auto; }
   btn.addEventListener('click', function () {
     var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     root.setAttribute('data-theme', next);
-    if (meta) meta.setAttribute('content', next === 'dark' ? '#04070d' : '#f7f9fc');
+    if (meta) meta.setAttribute('content', next === 'dark' ? '#0a1428' : '#faf5ec');
     try { localStorage.setItem('theme', next); } catch (e) {}
     window.dispatchEvent(new CustomEvent('themechange', { detail: next }));
   });
@@ -679,12 +687,35 @@ footer .right { margin-left: auto; }
     btn.removeAttribute('download');
     btn.setAttribute('rel', 'noopener');
     btn.setAttribute('target', '_blank');
-    if (label) label.textContent = 'Résumé on LinkedIn';
+    if (label) label.textContent = 'LinkedIn profile';
     // A download arrow on a link that leaves the site is a small lie about what
     // the button does — swap it for the external-link arrow.
     var svg = btn.querySelector('svg');
     if (svg) svg.innerHTML = '<path d="M7 17 17 7M8 7h9v9"/>';
   }
+})();
+
+/* ===== WHERE AM I: marks the current section in the menu, shows "back to top" ===== */
+(function () {
+  var links = [].slice.call(document.querySelectorAll('#menu a')), top_ = document.getElementById('toTop'), queued = false;
+  var parts = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  function update() {
+    queued = false;
+    var line = window.innerHeight * 0.4, now = -1;
+    parts.forEach(function (p, i) { if (p.getBoundingClientRect().top <= line) now = i; });
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) now = parts.length - 1;
+    links.forEach(function (a, i) { if (i === now) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    top_.classList.toggle('show', window.scrollY > window.innerHeight * 0.8);
+  }
+  function ask() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', ask, { passive: true });
+  window.addEventListener('resize', ask);
+  top_.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    document.querySelector('#menu a').focus({ preventScroll: true });
+  });
+  update();
 })();
 
 /* ===== MOBILE SECTION MENU ===== */
@@ -753,10 +784,10 @@ document.getElementById('yr').textContent = new Date().getFullYear();
      light = day.  The sun arcs from the morning horizon to
              evening, and the sky colour warms with it.
 
-   Plus: drifting stars in five parallax layers, meteors, soft
-   clouds by day, and a trail of sparks that follows the cursor.
+   Plus: drifting stars in five parallax layers, a rare meteor,
+   and soft clouds by day.
 
-   Performance: stars and sparks are pre-rendered sprites, so a
+   Performance: stars are pre-rendered sprites, so a
    frame is mostly drawImage calls. DPR capped at 2, loop paused
    on a hidden tab, everything still under reduced-motion.
    ============================================================ */
@@ -765,9 +796,7 @@ document.getElementById('yr').textContent = new Date().getFullYear();
   if (!canvas || !canvas.getContext) return;
   var ctx = canvas.getContext('2d', { alpha: true });
   var root = document.documentElement;
-  var phaseEl = document.getElementById('phase');
   var progressEl = document.getElementById('progress');
-  var hintEl = document.getElementById('hint');
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var LAYERS = [
@@ -803,26 +832,27 @@ document.getElementById('yr').textContent = new Date().getFullYear();
   /* Sky gradients through the day and the night. Each keyframe is
      [position, topColour, midColour, bottomColour]. */
   var NIGHT = [
-    [0,   [11,23,40],  [6,13,24],  [4,7,13]],
-    [0.5, [10,21,36],  [5,11,20],  [3,6,11]],
-    [1,   [8,18,32],   [4,9,16],   [2,5,9]]
+    [0,   [28,62,122],  [14,31,64],   [10,20,40]],
+    [0.5, [20,44,94],   [11,24,52],   [8,17,35]],
+    [1,   [38,54,106],  [20,31,66],   [14,23,46]]
   ];
   var DAY = [
-    [0,    [168,198,232], [226,232,241], [250,226,201]],  // dawn
-    [0.34, [148,197,240], [214,232,248], [241,248,253]],  // morning
-    [0.60, [160,200,238], [226,235,246], [247,243,236]],  // afternoon
-    [0.82, [176,193,224], [241,218,188], [250,226,197]],  // golden hour
-    [1,    [152,166,202], [231,199,175], [246,219,196]]   // evening
+    [0,    [203,212,230], [246,226,214], [252,241,226]],  // sunrise
+    [0.30, [182,208,232], [226,236,243], [250,245,236]],  // morning
+    [0.55, [168,203,234], [216,232,245], [246,247,246]],  // midday
+    [0.80, [201,212,225], [247,229,201], [250,234,210]],  // golden hour
+    [1,    [200,205,226], [240,216,207], [249,230,214]]   // evening
   ];
-
   var MOON_NAMES = ['New moon', 'Waxing crescent', 'First quarter', 'Waxing gibbous', 'Full moon'];
-  var DAY_NAMES  = ['Sunrise', 'Morning', 'Midday', 'Golden hour', 'Evening'];
+  var DAY_NAMES  = ['Sunrise', 'Morning, clear sky', 'Midday, light clouds', 'Golden hour', 'Evening'];
 
   var W = 0, H = 0, DPR = 1;
-  var stars = [], sprites = [], meteors = [], sparks = [], clouds = [], sparkSprites = [];
-  var raf = null, prev = 0, nextMeteor = 1.8;
+  var stars = [], sprites = [], meteors = [], clouds = [], cloudSprites = [], sparks = [], sparkSprites = [];
+  var px = 0, py = 0, hasPointer = false, sinceSpark = 0, lastX = -999, lastY = -999;
+  var phaseEl = document.getElementById('phase'), nameEls = document.querySelectorAll('.sky-name'), shownName = '';
+  var raf = null, prev = 0, nextMeteor = 3;
   var mx = 0, my = 0, tx = 0, ty = 0;
-  var px = 0, py = 0, hasPointer = false, sinceSpark = 0, lastEmitX = -999, lastEmitY = -999;
+  
   var t = 0, tTarget = 0;                 // scroll progress, eased
   var bodyR = 0, bodyGlow = null;
 
@@ -882,12 +912,9 @@ document.getElementById('yr').textContent = new Date().getFullYear();
     }
   }
 
-  /* ---- cursor spark sprites: cool at night, warm by day ---- */
   function buildSparkSprites() {
     sparkSprites = [];
-    // [0] night: white core, cool blue halo.  [1] day: sky blue, strong enough
-    // to read against a pale sky where a pale core would simply vanish.
-    var sets = [[[255,255,255],[150,200,245]], [[14,165,233],[125,211,252]]];
+    var sets = [[[255,240,226],[242,160,140]], [[200,92,68],[242,160,140]]];
     for (var s = 0; s < 2; s++) {
       var core = sets[s][0].join(','), halo = sets[s][1].join(',');
       var pad = 14;
@@ -919,7 +946,7 @@ document.getElementById('yr').textContent = new Date().getFullYear();
 
   function build() {
     stars = [];
-    var total = Math.min(Math.round((W * H) / 2600), 900);
+    var total = Math.min(Math.round((W * H) / 3000), 700);
     for (var li = 0; li < LAYERS.length; li++) {
       var L = LAYERS[li], n = Math.round(total * L.share);
       for (var i = 0; i < n; i++) {
@@ -935,15 +962,15 @@ document.getElementById('yr').textContent = new Date().getFullYear();
     clouds = [];
     for (var c = 0; c < 5; c++) {
       clouds.push({
-        x: Math.random() * W, y: rand(H * 0.10, H * 0.52),
-        w: rand(W * 0.18, W * 0.42), h: rand(28, 64),
-        sp: rand(2.5, 7), a: rand(0.26, 0.50)
+        x: Math.random() * W, y: rand(H * 0.06, H * 0.46),
+        w: Math.max(150, Math.min(rand(W * 0.20, W * 0.36), 460)),
+        sp: rand(3, 9), a: rand(0.70, 1)
       });
     }
   }
 
   function buildBody() {
-    bodyR = Math.max(32, Math.min(Math.min(W, H) * 0.08, 84));
+    bodyR = isWide() ? Math.min(sideRoom() * 0.30, 72) : Math.max(24, Math.min(W * 0.045, 44));
     var pad = Math.ceil(bodyR * 4.6);
     var c = document.createElement('canvas');
     c.width = c.height = pad * 2;
@@ -966,22 +993,26 @@ document.getElementById('yr').textContent = new Date().getFullYear();
     g2.fillStyle = g; g2.beginPath(); g2.arc(pad, pad, pad, 0, Math.PI * 2); g2.fill();
   }
 
-  /* Both bodies travel the same arc: up from the left, over, down to the right. */
+  /* Wide screens: the sun and the moon climb the empty margin on the right.
+     Smaller screens: they stay small in the top right corner, beside the text. */
+  function sideRoom() { return (W - 992) / 2; }
+  function isWide() { return sideRoom() >= 110; }
   function bodyPos() {
-    // The peak is deliberately kept below the floating nav — its heavy backdrop
-    // blur would otherwise erase the body at midday / full moon.
-    return {
-      x: W * (0.14 + 0.72 * t),
-      y: Math.max(76 + bodyR + 12, H * (0.50 - 0.26 * Math.sin(Math.PI * t)))
-    };
+    if (isWide()) return { x: W - sideRoom() / 2, y: H * (0.70 - 0.46 * t) };
+    return { x: W - bodyR - (W < 600 ? 22 : 30), y: 88 + bodyR + (W < 600 ? 34 : 60) * (1 - t) };
   }
 
+  function skyName(light) {
+    if (light) return DAY_NAMES[Math.min(4, Math.floor(t * 4.999))];
+    var f = 0.03 + 0.97 * t;
+    return MOON_NAMES[f < 0.06 ? 0 : f < 0.45 ? 1 : f < 0.56 ? 2 : f < 0.97 ? 3 : 4];
+  }
   function drawMoon(p) {
     // Illuminated fraction: a sliver at the top of the page, full at the bottom.
     // Illuminated fraction: essentially new at the top of the page, full at the
     // bottom. Everything below scales with f, so a near-new moon stays a hairline
     // instead of sitting behind the headline as a grey disc.
-    var f = 0.01 + 0.99 * t;
+    var f = 0.03 + 0.97 * t;
     var k = Math.max(-0.97, Math.min(1, 2 * f - 1));
 
     // Both the halo and the unlit disc scale with how lit the moon is, so a
@@ -990,7 +1021,7 @@ document.getElementById('yr').textContent = new Date().getFullYear();
     ctx.globalAlpha = 1;
     ctx.drawImage(bodyGlow.img, p.x - bodyGlow.half, p.y - bodyGlow.half);
 
-    ctx.globalAlpha = 0.015 + 0.055 * f;
+    ctx.globalAlpha = 0.16;
     ctx.fillStyle = 'rgb(128,158,196)';
     ctx.beginPath(); ctx.arc(p.x, p.y, bodyR, 0, Math.PI * 2); ctx.fill();
 
@@ -1003,7 +1034,7 @@ document.getElementById('yr').textContent = new Date().getFullYear();
     // Verified by measuring filled pixels against the intended lit fraction.
     ctx.save();
     ctx.globalAlpha = 0.96;
-    ctx.fillStyle = 'rgb(236,243,252)';
+    ctx.fillStyle = 'rgb(248,238,220)';
     ctx.beginPath();
     ctx.arc(p.x, p.y, bodyR, -Math.PI / 2, Math.PI / 2, false);
     ctx.ellipse(p.x, p.y, bodyR * Math.abs(k), bodyR, 0, Math.PI / 2, -Math.PI / 2, k < 0);
@@ -1011,8 +1042,8 @@ document.getElementById('yr').textContent = new Date().getFullYear();
     ctx.fill();
 
     ctx.clip();
-    ctx.globalAlpha = 0.11;
-    ctx.fillStyle = 'rgb(128,158,196)';
+    ctx.globalAlpha = 0.13;
+    ctx.fillStyle = 'rgb(176,146,104)';
     var cr = [[-.28,-.22,.30],[.16,-.34,.19],[-.10,.30,.26],[.34,.20,.16],[.02,-.02,.13]];
     for (var i = 0; i < cr.length; i++) {
       ctx.beginPath();
@@ -1022,21 +1053,14 @@ document.getElementById('yr').textContent = new Date().getFullYear();
     ctx.restore();
     ctx.globalAlpha = 1;
 
-    // Named by illuminated fraction the way the phases are actually defined:
-    // first quarter is half lit, not a quarter lit.
-    if (f < 0.04) return MOON_NAMES[0];   // New moon
-    if (f < 0.45) return MOON_NAMES[1];   // Waxing crescent
-    if (f < 0.56) return MOON_NAMES[2];   // First quarter
-    if (f < 0.97) return MOON_NAMES[3];   // Waxing gibbous
-    return MOON_NAMES[4];                 // Full moon
   }
 
   function drawSun(p) {
     // Pale gold at sunrise, near-white at midday, deep amber by evening.
     var warm = rampAt([
-      [0,   [255,196,128], [255,214,160], [255,236,205]],
-      [0.5, [255,246,214], [255,250,235], [255,253,246]],
-      [1,   [255,172, 96], [255,198,138], [255,222,186]]
+      [0,   [255,176,120], [255,186,132], [255,220,178]],
+      [0.5, [255,216,130], [255,220,132], [255,244,204]],
+      [1,   [250,142, 96], [248,158,112], [255,204,164]]
     ], t);
     var core = warm[2], disc = warm[1], glow = warm[0];
 
@@ -1051,30 +1075,40 @@ document.getElementById('yr').textContent = new Date().getFullYear();
     ctx.fillStyle = g;
     ctx.beginPath(); ctx.arc(p.x, p.y, bodyR, 0, Math.PI * 2); ctx.fill();
 
-    return DAY_NAMES[Math.min(4, Math.floor(t * 4.999))];
   }
 
-  function drawClouds(dt) {
+  /* Clouds are painted once as soft puffs and then only moved. By day they are
+     thickest around midday, by night they are a thin haze. */
+  function buildClouds() {
+    cloudSprites = [];
+    for (var s = 0; s < 2; s++) {
+      var tint = s ? '255,255,255' : '150,180,224', row = [];
+      for (var n = 0; n < 3; n++) {
+        var c = document.createElement('canvas'); c.width = 420; c.height = 170;
+        var g2 = c.getContext('2d');
+        for (var i = 0; i < 11; i++) {
+          var u = i / 10, r = 30 + 38 * Math.sin(Math.PI * u) * (0.75 + 0.25 * Math.sin(i * 2.3 + n * 1.7));
+          var x = 62 + u * 296, y = 112 - r * 0.42 + 6 * Math.sin(i * 1.9 + n);
+          var g = g2.createRadialGradient(x, y, 0, x, y, r);
+          g.addColorStop(0, 'rgba(' + tint + ',0.60)'); g.addColorStop(.55, 'rgba(' + tint + ',0.30)'); g.addColorStop(1, 'rgba(' + tint + ',0)');
+          g2.fillStyle = g; g2.beginPath(); g2.arc(x, y, r, 0, Math.PI * 2); g2.fill();
+        }
+        row.push(c);
+      }
+      cloudSprites.push(row);
+    }
+  }
+  function drawClouds(dt, day) {
+    var strength = day ? 0.55 + 0.45 * Math.sin(Math.PI * t) : 0.16;
     for (var i = 0; i < clouds.length; i++) {
       var c = clouds[i];
       if (!reduced) c.x += c.sp * dt;
-      if (c.x - c.w > W) { c.x = -c.w; c.y = rand(H * 0.10, H * 0.52); }
-      // Pure white on a pale sky is nearly invisible, so the body is bright and
-      // the edge falls off through a cool grey — that contrast is what makes a
-      // cloud read as a cloud.
-      var g = ctx.createRadialGradient(c.x, c.y - c.h * 0.25, 0, c.x, c.y, c.w / 2);
-      g.addColorStop(0,   'rgba(255,255,255,' + Math.min(0.92, c.a * 1.9).toFixed(2) + ')');
-      g.addColorStop(.52, 'rgba(238,245,252,' + (c.a * 1.1).toFixed(2) + ')');
-      g.addColorStop(.82, 'rgba(196,214,234,' + (c.a * 0.45).toFixed(2) + ')');
-      g.addColorStop(1,   'rgba(186,205,228,0)');
-      ctx.fillStyle = g;
-      ctx.save();
-      ctx.translate(c.x, c.y); ctx.scale(1, c.h / c.w);
-      ctx.beginPath(); ctx.arc(0, 0, c.w / 2, 0, Math.PI * 2); ctx.fill();
-      ctx.restore();
+      if (c.x > W + 20) { c.x = -c.w - 20; c.y = rand(H * 0.06, H * 0.46); }
+      ctx.globalAlpha = c.a * strength;
+      ctx.drawImage(cloudSprites[day][i % 3], c.x, c.y, c.w, c.w * 0.405);
     }
+    ctx.globalAlpha = 1;
   }
-
   function spawnMeteor(big) {
     var speed = big ? rand(880, 1250) : rand(430, 800);
     var ang = rand(2.15, 2.52);                 // down and to the left
@@ -1110,7 +1144,6 @@ document.getElementById('yr').textContent = new Date().getFullYear();
     }
   }
 
-  /* ---- cursor sparks ---- */
   function drawSparks(dt) {
     var sp = sparkSprites[isLight() ? 1 : 0];
     if (!sp) return;
@@ -1134,12 +1167,12 @@ document.getElementById('yr').textContent = new Date().getFullYear();
   }
 
   function emitSpark(x, y) {
-    if (sparks.length > 70) sparks.shift();
+    if (sparks.length > 36) sparks.shift();
     sparks.push({
       x: x + rand(-4, 4), y: y + rand(-4, 4),
       vx: rand(-26, 26), vy: rand(-30, 6),
       life: 0, ttl: rand(0.55, 1.15),
-      scale: rand(0.45, 1.05), a: rand(0.55, 1),
+      scale: rand(0.35, 0.8), a: rand(0.4, 0.8),
       rot: Math.random() * Math.PI, spin: rand(-1.2, 1.2)
     });
   }
@@ -1159,11 +1192,9 @@ document.getElementById('yr').textContent = new Date().getFullYear();
     root.style.setProperty('--sky-2', 'rgb(' + sky[1].join(',') + ')');
     root.style.setProperty('--sky-3', 'rgb(' + sky[2].join(',') + ')');
 
-    if (light) drawClouds(dt);
-
-    // Particles run in BOTH themes — stars at night, dust motes by day.
+    // Stars at night only.
     var P = pal();
-    for (var i = 0; i < stars.length; i++) {
+    for (var i = 0; !light && i < stars.length; i++) {
       var s = stars[i], row = sprites[s.t]; if (!row) continue;
       var spr = row[s.si]; if (!spr) continue;
       var depth = s.l + 1;
@@ -1179,16 +1210,19 @@ document.getElementById('yr').textContent = new Date().getFullYear();
     if (!reduced) drawMeteors(dt);
 
     var p = bodyPos();
-    var label = light ? drawSun(p) : drawMoon(p);
-
+    if (light) { drawSun(p); drawClouds(dt, 1); } else { drawMoon(p); drawClouds(dt, 0); }
     if (!reduced) drawSparks(dt);
 
-    // Caption rides just under the body.
-    phaseEl.textContent = label;
-    phaseEl.style.left = Math.round(p.x) + 'px';
-    phaseEl.style.top = Math.round(p.y + bodyR + 16) + 'px';
-    phaseEl.classList.add('show');
-  }
+    var name = skyName(light);
+    if (name !== shownName) {
+      shownName = name;
+      for (var k = 0; k < nameEls.length; k++) nameEls[k].textContent = name;
+    }
+    if (phaseEl) {
+      phaseEl.style.left = Math.round(p.x) + 'px';
+      phaseEl.style.top = Math.round(p.y + bodyR + 16) + 'px';
+      phaseEl.classList.toggle('show', isWide());
+    }  }
 
   function tick(now) {
     var dt = prev ? Math.min((now - prev) / 1000, 0.05) : 0.016;
@@ -1202,21 +1236,13 @@ document.getElementById('yr').textContent = new Date().getFullYear();
 
     nextMeteor -= dt;
     if (nextMeteor <= 0) {
-      if (meteors.length < 3) spawnMeteor(Math.random() < 0.18);
-      nextMeteor = isLight() ? rand(7, 16) : rand(1.6, 4.5);
+      if (!isLight() && !meteors.length) spawnMeteor(false);
+      nextMeteor = rand(5, 11);
     }
 
-    // Sparks come off the pointer only while it is actually moving — gated on
-    // distance travelled, not just elapsed time. Without this a parked cursor
-    // keeps spitting sparks forever.
     sinceSpark += dt;
-    if (hasPointer && sinceSpark > 0.022) {
-      var dx = px - lastEmitX, dy = py - lastEmitY;
-      if (dx * dx + dy * dy > 9) {
-        emitSpark(px, py);
-        lastEmitX = px; lastEmitY = py;
-        sinceSpark = 0;
-      }
+    if (hasPointer && sinceSpark > 0.045 && Math.abs(px - lastX) + Math.abs(py - lastY) > 6) {
+      emitSpark(px, py); lastX = px; lastY = py; sinceSpark = 0;
     }
 
     frame(dt);
@@ -1229,7 +1255,7 @@ document.getElementById('yr').textContent = new Date().getFullYear();
     canvas.width = Math.floor(W * DPR); canvas.height = Math.floor(H * DPR);
     canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    buildSprites(); buildSparkSprites(); build(); buildBody();
+    buildSprites(); buildSparkSprites(); buildClouds(); build(); buildBody();
     if (reduced) frame(0);
   }
 
@@ -1237,7 +1263,6 @@ document.getElementById('yr').textContent = new Date().getFullYear();
     var max = document.documentElement.scrollHeight - window.innerHeight;
     tTarget = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
     progressEl.style.width = (tTarget * 100).toFixed(2) + '%';
-    if (hintEl) hintEl.style.opacity = tTarget > 0.02 ? '0' : '';
     if (reduced) { t = tTarget; frame(0); }
   }
 
@@ -1250,12 +1275,9 @@ document.getElementById('yr').textContent = new Date().getFullYear();
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('pointermove', function (e) {
     mx = (e.clientX / W) - 0.5; my = (e.clientY / H) - 0.5;
-    px = e.clientX; py = e.clientY; hasPointer = true;
+    if (e.pointerType === 'mouse') { px = e.clientX; py = e.clientY; hasPointer = true; }
+
   }, { passive: true });
-  window.addEventListener('pointerleave', function () { hasPointer = false; });
-  // Fine pointers only: on a touchscreen the "cursor" is a finger and the trail
-  // would just chase taps.
-  if (!window.matchMedia('(pointer: fine)').matches) hasPointer = false;
 
   document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
   // Switching theme swaps the whole particle palette, so sprites are rebuilt and
